@@ -1,0 +1,37 @@
+# Blueprint of fs-donations (schema 2). Data-only package (rule 12: a program holds descriptions only).
+# The jobs are owned by the module donation (repo fs-module-donation, 0.1.0: kinds WorkJob and WorkAttempt, no natives yet).
+# First head (1.1.2027, AI help: Claude Sonnet 5.5): descriptions only, shows sample data until the module serves real records.
+schema = 2
+
+[program]
+name = "donations"
+version = "0.0.1"
+skeleton = "0.1.0"
+capability = "donation"
+categories = ["Utility", "Network"]
+summary = { en = "Give work to projects, ask for work", de = "Arbeit an Projekte geben, Arbeit erbitten" }
+description = { en = "A list of the jobs a project asks givers to run and one opened job. Giving work (what I give: projects, power and wake settings, default off) follows when the module offers it.", de = "Eine Liste der Aufträge, die ein Projekt von Gebenden ausführen lassen will, und ein geöffneter Auftrag. Arbeit geben (was ich gebe: Projekte, Strom- und Wachzustand, standardmäßig aus) folgt, sobald das Modul es anbietet." }
+
+# The own contract of the program: it has no own types, so it provides none of the fs-interfaces contracts.
+# `id` is a fresh Cap'n Proto file id of this program (0x and 16 hex digits, top bit set), made on 1.1.2027; the version is of this block.
+[contract]
+version = "0.1"
+id = "0xcd6cc7e942d0026e"
+provides = []
+
+[ci]
+release = "d836f13df2f59fcc6918eb3b6fe248d1cc9d2736"
+
+[[module]]
+name = "donation"
+kind = "standard"
+version = "0.1.0"
+
+[[type]]
+name = "WorkJob"
+module = "donation"
+
+[[frontend]]
+standard = "donations-jobs"
+layout = "forms/DN-F1-jobs.toml"
+covers = "all"

@@ -1,0 +1,16 @@
+format = "fs-program/1"
+
+[program]
+name = "donations"
+version = "0.0.1"
+title = "donations-title"
+icon = "emblem-favorite"
+
+[[module]]
+name = "donation"
+requires = ">=0.1.0, <0.2.0"
+
+[[frontend]]
+name = "donations-jobs"
+description = "forms/DN-F1-jobs.toml"
+start = true

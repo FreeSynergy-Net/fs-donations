@@ -1,0 +1,185 @@
+# forms description of the frontend "donations-jobs": the jobs a project asks givers to run, as a list and ONE job opened in a detail page (list-detail).
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code (AI help: Claude Sonnet 5.5), in the pattern of fs-writers/forms/D-F1-list.toml.
+# Words are the words of the sheet of fs-module-donation 0.1.0 (kind `work-jobs`, object WorkJob): list, get, create, update, delete (human only). The form "What I give" (WorkOffer) waits for the module (CHECKLIST.md).
+schema = 4
+kind = "frontend"
+id = "donations-jobs"
+extends = "net.freesynergy.Donations"
+exec = "fs-forms-run"
+title = "donations-jobs-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "donation@>=0.1.0, <0.2.0"
+
+# Source 1: the jobs (one row per job: title).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "donation@>=0.1.0, <0.2.0"
+type = "WorkJob"
+scope = "rows"
+
+# Source 2: one job (every field), the id comes from the selected row of source 1.
+[[source]]
+elem = "source:2"
+n = 2
+contract = "donation@>=0.1.0, <0.2.0"
+type = "WorkJob"
+scope = "single-record"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-job"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-new"
+source = 1
+command = "work-jobs.create"
+key = "ctrl+n"
+
+[[menu.entries]]
+elem = "menu:1.1"
+kind = "command"
+label = "menu-delete"
+source = 2
+command = "work-jobs.delete"
+key = "delete"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:jobs"
+page = "jobs"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:jobs/list"
+at = "side"
+block = "grid"
+source = 1
+
+[[page.place]]
+elem = "block:jobs/main"
+at = "main"
+block = "detail-page"
+source = 2
+
+[[page.place]]
+elem = "block:jobs/empty"
+at = "empty"
+block = "empty-state"
+title = "jobs-empty-title"
+text = "jobs-empty-text"
+
+[[page.place]]
+elem = "block:jobs/partial"
+at = "partial"
+block = "partial-notice"
+
+# An empty list offers its first step (the command of the module; the host asks what the command needs: a name).
+[[action]]
+elem = "action:create"
+at = "block:jobs/empty"
+trigger = "activate"
+source = 1
+command = "work-jobs.create"
+
+[[view]]
+elem = "view:jobs"
+view = "list"
+
+[[view.order]]
+elem = "view-order:jobs/1"
+by = "field"
+name = "title"
+descending = false
+
+[[message]]
+elem = "message:menu-job/de"
+key = "menu-job"
+lang = "de"
+text = "Auftrag"
+
+[[message]]
+elem = "message:menu-job/en"
+key = "menu-job"
+lang = "en"
+text = "Job"
+
+[[message]]
+elem = "message:menu-new/de"
+key = "menu-new"
+lang = "de"
+text = "Neu"
+
+[[message]]
+elem = "message:menu-new/en"
+key = "menu-new"
+lang = "en"
+text = "New"
+
+[[message]]
+elem = "message:menu-delete/de"
+key = "menu-delete"
+lang = "de"
+text = "Löschen"
+
+[[message]]
+elem = "message:menu-delete/en"
+key = "menu-delete"
+lang = "en"
+text = "Delete"
+
+[[message]]
+elem = "message:donations-jobs-title/de"
+key = "donations-jobs-title"
+lang = "de"
+text = "FreeSynergy Spenden: Aufträge"
+
+[[message]]
+elem = "message:donations-jobs-title/en"
+key = "donations-jobs-title"
+lang = "en"
+text = "FreeSynergy Donations: jobs"
+
+[[message]]
+elem = "message:jobs-empty-title/de"
+key = "jobs-empty-title"
+lang = "de"
+text = "Keine Aufträge"
+
+[[message]]
+elem = "message:jobs-empty-title/en"
+key = "jobs-empty-title"
+lang = "en"
+text = "No jobs"
+
+[[message]]
+elem = "message:jobs-empty-text/de"
+key = "jobs-empty-text"
+lang = "de"
+text = "Lege einen an mit Auftrag, Neu."
+
+[[message]]
+elem = "message:jobs-empty-text/en"
+key = "jobs-empty-text"
+lang = "en"
+text = "Create one with Job, New."
+
+# Sample data for pictures and development (--sample-data): the fixed set `donation.sample` of the module, never real entries, the same on every run.
+[sample]
+seed = 31
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+module = "donation"

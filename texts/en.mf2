@@ -1,0 +1,3 @@
+# Words of the donations program (Unicode MessageFormat 2), one entry per key used by program.toml and forms/. Source of truth; `fs-release pack-texts` packs it.
+# Icon names (freedesktop): emblem-favorite (the program). No icon files here.
+donations-title = FreeSynergy Donations
