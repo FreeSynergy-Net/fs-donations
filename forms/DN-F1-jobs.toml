@@ -1,11 +1,9 @@
 # forms description of the frontend "donations-jobs": the jobs a project asks givers to run, as a list and ONE job opened in a detail page (list-detail).
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code (AI help: Claude Sonnet 5.5), in the pattern of fs-writers/forms/D-F1-list.toml.
 # Words are the words of the sheet of fs-module-donation 0.1.0 (kind `work-jobs`, object WorkJob): list, get, create, update, delete (human only). The form "What I give" (WorkOffer) waits for the module (CHECKLIST.md).
-schema = 4
-kind = "frontend"
-id = "donations-jobs"
+format = "fsf/1"
+name = "donations-jobs"
 extends = "net.freesynergy.Donations"
-exec = "fs-forms-run"
 title = "donations-jobs-title"
 style = "default"
 

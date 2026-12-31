@@ -1,4 +1,5 @@
-format = "fs-program/1"
+format = "fsp/1"
+role = "program"
 
 [program]
 name = "donations"
