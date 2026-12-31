@@ -1,0 +1,11 @@
+# Words of the donations program (Unicode MessageFormat 2), one entry per key used in forms/ and program.toml. Source of truth; `fs-release pack-texts` packs it.
+donations-title = FreeSynergy Donations
+work-jobs-title = Jobs asked for
+menu-jobs = Jobs
+menu-new-job = New job
+menu-change-job = Change job
+menu-delete-job = Delete job
+tab-jobs = Jobs
+tab-job = Job
+jobs-empty-title = No jobs yet
+jobs-empty-text = Make a job from the Jobs menu: a project asks to have a test, a build or a check run on donated machines.

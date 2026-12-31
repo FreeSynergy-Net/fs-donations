@@ -1,0 +1,23 @@
+format = "fsp/1"
+role = "program"
+
+# The program file of fs-donations (format fsp/1, read by fs-format-fsp `parse_program`): the program, the module it needs and its frontend.
+# Hand-written; it is the one file the installed program is read from: no layout file, no generator, no code in this repository.
+# Module need: the released module donation 0.1.0 (contract donation 0.1.0); the range follows the 0.x rule (no minor jump).
+# Frontend `work-jobs`: the forms description forms/work-jobs.toml (the jobs a project asks to have run). "What I give" is not here: it needs the kind
+# WorkOffer of the module (card DN-2b in its CHECKLIST), see CHECKLIST.md.
+
+[program]
+name = "donations"
+version = "0.1.0"
+title = "donations-title"
+icon = "emblem-favorite"
+
+[[module]]
+name = "donation"
+requires = ">=0.1.0, <0.2.0"
+
+[[frontend]]
+name = "work-jobs"
+description = "forms/work-jobs.toml"
+start = true

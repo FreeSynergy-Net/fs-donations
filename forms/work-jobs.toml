@@ -1,0 +1,123 @@
+# forms description of the frontend "work-jobs": the jobs a project asks to have run (kind WorkJob of the module donation) as a list and one job.
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
+# Source = module donation 0.1.0 (contract donation 0.1.0), the RELEASED sheet: kind WorkJob with the word sets records, records.trash, records.versions.
+# The module has no forms and no commands of its own yet (CHECKLIST DN-2b, DN-2e), so this file binds only the words the sheet's sets offer (fs-format-fsp
+# `offers_of`, table SET_WORDS): `create`, `update`, `delete` (the sheet marks all three human_only; delete asks the question `donation.ask.delete`).
+# Fields are the readable fields of the sheet: title, description, project, workKind, inputDigest, trust. Nothing of a job is kept in this package.
+# When the module ships its forms the frontend moves to them in the same wave (CHECKLIST).
+schema = 4
+kind = "frontend"
+id = "work-jobs"
+extends = "net.freesynergy.Donations"
+exec = "fs-forms-run"
+title = "work-jobs-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "donation@>=0.1.0, <0.2.0"
+
+# Source 1 = the jobs (kind WorkJob).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "donation@>=0.1.0, <0.2.0"
+type = "WorkJob"
+
+# Source 2 = the chosen job.
+[[source]]
+elem = "source:2"
+n = 2
+contract = "donation@>=0.1.0, <0.2.0"
+type = "WorkJob"
+scope = "{selected-list}"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-jobs"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-new-job"
+source = 1
+command = "create"
+key = "ctrl+n"
+
+[[menu.entries]]
+elem = "menu:1.1"
+kind = "command"
+label = "menu-change-job"
+source = 2
+command = "update"
+on = "selected"
+
+[[menu.entries]]
+elem = "menu:1.2"
+kind = "command"
+label = "menu-delete-job"
+source = 2
+command = "delete"
+on = "selected"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+# ---- page 1: the jobs in the side, the chosen job in the main place
+[[page]]
+elem = "page:list"
+page = "list"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:list/side"
+at = "side"
+block = "list"
+source = 1
+title = "tab-jobs"
+
+[[page.place.bind]]
+elem = "binding:list/side/title/0"
+slot = "title"
+nth = 0
+field = "title"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:list/side/column/1"
+slot = "column"
+nth = 1
+field = "project"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:list/side/column/2"
+slot = "column"
+nth = 2
+field = "workKind"
+role = "compact"
+
+[[page.place]]
+elem = "block:list/main"
+at = "main"
+block = "detail-page"
+source = 2
+title = "tab-job"
+
+[[page.place]]
+elem = "block:list/empty"
+at = "empty"
+block = "empty-state"
+title = "jobs-empty-title"
+text = "jobs-empty-text"
+
+[[view]]
+elem = "view:list"
+view = "list"
