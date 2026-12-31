@@ -1,15 +1,13 @@
 # forms description of the frontend "work-jobs": the jobs a project asks to have run (kind WorkJob of the module donation) as a list and one job.
-# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
+# IMPORT FORM ONLY (ADR 0096 point 6), header fsf/1. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
 # Source = module donation 0.1.0 (contract donation 0.1.0), the RELEASED sheet: kind WorkJob with the word sets records, records.trash, records.versions.
 # The module has no forms and no commands of its own yet (CHECKLIST DN-2b, DN-2e), so this file binds only the words the sheet's sets offer (fs-format-fsp
 # `offers_of`, table SET_WORDS): `create`, `update`, `delete` (the sheet marks all three human_only; delete asks the question `donation.ask.delete`).
 # Fields are the readable fields of the sheet: title, description, project, workKind, inputDigest, trust. Nothing of a job is kept in this package.
 # When the module ships its forms the frontend moves to them in the same wave (CHECKLIST).
-schema = 4
-kind = "frontend"
-id = "work-jobs"
+format = "fsf/1"
+name = "work-jobs"
 extends = "net.freesynergy.Donations"
-exec = "fs-forms-run"
 title = "work-jobs-title"
 style = "default"
 
